@@ -85,7 +85,7 @@ const whyChoose = [
   {
     icon: Users,
     title: 'Direct Phone Communication',
-    description: 'When you call (206) 476-7798, you speak directly with an experienced professional. No automated call centers, confusing chatbots, or delayed emails.',
+    description: 'When you call (425) 385-0013, you speak directly with an experienced professional. No automated call centers, confusing chatbots, or delayed emails.',
   },
   {
     icon: Wrench,
@@ -171,7 +171,7 @@ export default function HomePage() {
     <>
       <SEO
         title="Electrician in Duvall, WA | Sparks Electric & Service"
-        description="Sparks Electric and Service provides professional residential and commercial electrical services in Duvall, WA and surrounding Snoqualmie Valley areas. Call (206) 476-7798."
+        description="Sparks Electric and Service provides professional residential and commercial electrical services in Duvall, WA and surrounding Snoqualmie Valley areas. Call (425) 385-0013."
         canonicalPath="/"
         structuredData={[
           localBusinessSchema(),
