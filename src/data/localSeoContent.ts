@@ -337,8 +337,29 @@ export function getCityPageContent(location: LocationData): CityPageSeoContent {
   const state = location.stateAbbr;
 
   const h1 = `Electrician in ${city}, ${state} – Professional Residential Electrical Services`;
-  const metaTitle = `Electrician in ${location.name} | Sparks Electric & Service`;
-  const metaDescription = `Looking for a licensed electrician in ${location.name}? Sparks Electric & Service provides residential electrical repairs, panel upgrades, EV chargers, wiring & lighting. Call (425) 385-0013.`;
+  const citySeoOverrides: Record<string, { title: string; description: string }> = {
+    'duvall-wa': {
+      title: 'Electrician in Duvall, WA | Licensed Residential & Commercial | (425) 385-0013',
+      description:
+        'Looking for a trusted electrician in Duvall, WA? Sparks Electric & Service handles electrical repairs, 200-amp panel upgrades, EV chargers & wiring. Call (425) 385-0013.',
+    },
+    'redmond-wa': {
+      title: 'Electrician in Redmond, WA | Electrical Services & Repairs | (425) 385-0013',
+      description:
+        'Need a licensed electrician in Redmond, WA? Sparks Electric & Service provides residential & commercial electrical services, repairs, panel upgrades & EV chargers. Call (425) 385-0013.',
+    },
+    'carnation-wa': {
+      title: 'Electrician in Carnation, WA | Local Electrical Contractor | (425) 385-0013',
+      description:
+        'Licensed electrician in Carnation, WA for residential electrical repairs, panel upgrades, generator switches & rural property wiring. Call (425) 385-0013.',
+    },
+  };
+
+  const override = citySeoOverrides[location.citySlug];
+  const metaTitle = override?.title || `Electrician in ${location.name} | Sparks Electric & Service`;
+  const metaDescription =
+    override?.description ||
+    `Looking for a licensed electrician in ${location.name}? Sparks Electric & Service provides residential electrical repairs, panel upgrades, EV chargers, wiring & lighting. Call (425) 385-0013.`;
 
   const intro1 = `When electrical issues arise in your home, having the problem properly diagnosed is important for safety and reliable operation. Sparks Electric & Service provides electrical services for customers in ${city}, Washington, with solutions based on the type and condition of the electrical system.`;
 

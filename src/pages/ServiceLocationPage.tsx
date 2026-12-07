@@ -43,8 +43,55 @@ export default function ServiceLocationPage({ service, location }: ServiceLocati
   const seoContent = getLocalizedServiceContent(service, location);
   const cityProfile = cityProfiles[location.citySlug] || cityProfiles['duvall-wa'];
 
-  const pageTitle = `${service.name} in ${location.shortName}, ${location.stateAbbr} | Sparks Electric & Service`;
-  const pageDescription = `Looking for ${service.name.toLowerCase()} in ${location.shortName}, WA? Sparks Electric & Service provides professional ${service.name.toLowerCase()}, repairs, installations & safety inspections. Call ${PHONE_DISPLAY}.`;
+  const seoOverrides: Record<string, { title: string; description: string }> = {
+    'circuit-breaker-repair-redmond-wa': {
+      title: `Circuit Breaker Repair in Redmond, WA | Tripping Breakers | ${PHONE_DISPLAY}`,
+      description: `Breaker keep tripping? Fast, licensed circuit breaker repair & replacement in Redmond, WA. Safe diagnostics & code-compliant fixes. Call ${PHONE_DISPLAY}.`,
+    },
+    'electrical-repair-redmond-wa': {
+      title: `Electrical Repair in Redmond, WA | Fast Troubleshooting | Sparks Electric`,
+      description: `Experiencing flickering lights, dead outlets, or tripping breakers in Redmond, WA? Call ${PHONE_DISPLAY} for licensed, code-compliant electrical repair.`,
+    },
+    'ev-charger-installation-redmond-wa': {
+      title: `EV Charger Installation in Redmond, WA | Tesla & Level 2 | Sparks Electric`,
+      description: `Licensed Level 2 & Tesla EV charger installation in Redmond, WA. Dedicated 240V circuits, panel load checks & L&I permits. Call ${PHONE_DISPLAY}.`,
+    },
+    'electrical-panel-upgrade-redmond-wa': {
+      title: `Electrical Panel Installation & 200-Amp Upgrade Redmond, WA | Sparks Electric`,
+      description: `Upgrading or installing an electrical panel in Redmond, WA? We handle 200-amp upgrades, PSE coordination & L&I permits. Call ${PHONE_DISPLAY}.`,
+    },
+    'circuit-breaker-repair-duvall-wa': {
+      title: `Circuit Breaker Repair & Replacement in Duvall, WA | ${PHONE_DISPLAY}`,
+      description: `Breaker keep tripping? Licensed circuit breaker repair & replacement in Duvall, WA. Safe diagnostics & code-compliant fixes. Call ${PHONE_DISPLAY}.`,
+    },
+    'electrical-repair-duvall-wa': {
+      title: `Electrical Repair in Duvall, WA | Fast Troubleshooting | ${PHONE_DISPLAY}`,
+      description: `Need electrical repair in Duvall, WA? Sparks Electric & Service fixes tripping breakers, flickering lights, dead outlets & wiring faults. Call ${PHONE_DISPLAY}.`,
+    },
+    'electrical-panel-upgrade-duvall-wa': {
+      title: `Electrical Panel Upgrade in Duvall, WA | 200-Amp Service | ${PHONE_DISPLAY}`,
+      description: `Licensed electrical panel upgrade in Duvall, WA. Replace outdated 100A/FPE panels with 200-amp service, PSE coordination & L&I permits. Call ${PHONE_DISPLAY}.`,
+    },
+    'ev-charger-installation-duvall-wa': {
+      title: `EV Charger Installation in Duvall, WA | Level 2 & Tesla | ${PHONE_DISPLAY}`,
+      description: `Home EV charger installation in Duvall, WA. Dedicated 240V circuits, Tesla Wall Connector & NEMA 14-50 outlets with L&I permits. Call ${PHONE_DISPLAY}.`,
+    },
+    'generator-installation-redmond-wa': {
+      title: `Generator Installation in Redmond, WA | Transfer Switches | ${PHONE_DISPLAY}`,
+      description: `Prepare for outages with generator installation & manual transfer switches in Redmond, WA. Safe, code-compliant backup power. Call ${PHONE_DISPLAY}.`,
+    },
+    'outlet-installation-duvall-wa': {
+      title: `Electrical Outlet Repair & Installation in Duvall, WA | ${PHONE_DISPLAY}`,
+      description: `Need electrical outlet repair, GFCI upgrades, or new outlets in Duvall, WA? Licensed, code-compliant residential service. Call ${PHONE_DISPLAY}.`,
+    },
+  };
+
+  const canonicalKey = `${service.slug}-${location.citySlug}`;
+  const seoOverride = seoOverrides[canonicalKey];
+  const pageTitle = seoOverride?.title || `${service.name} in ${location.shortName}, ${location.stateAbbr} | Sparks Electric & Service`;
+  const pageDescription =
+    seoOverride?.description ||
+    `Looking for ${service.name.toLowerCase()} in ${location.shortName}, WA? Sparks Electric & Service provides professional ${service.name.toLowerCase()}, repairs, installations & safety inspections. Call ${PHONE_DISPLAY}.`;
   const h1Title = `${service.name} in ${location.shortName}, ${location.stateAbbr} – Professional Electrical Services`;
   const canonicalPath = `/${service.slug}-${location.citySlug}`;
 
@@ -404,11 +451,10 @@ export default function ServiceLocationPage({ service, location }: ServiceLocati
                 <Link
                   key={loc.slug}
                   to={`/${loc.slug}`}
-                  className={`inline-block rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                    loc.citySlug === location.citySlug
+                  className={`inline-block rounded-full px-3 py-1 text-xs font-semibold transition-colors ${loc.citySlug === location.citySlug
                       ? 'bg-electric-500 text-white'
                       : 'bg-white text-navy-400 border border-gray-200 hover:bg-electric-100 hover:text-electric-600'
-                  }`}
+                    }`}
                 >
                   Electrician in {loc.shortName}, WA
                 </Link>

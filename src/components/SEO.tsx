@@ -7,6 +7,7 @@ interface SEOProps {
   canonicalPath?: string;
   ogImage?: string;
   structuredData?: object;
+  noindex?: boolean;
 }
 
 const BASE_URL = 'https://www.sparkselectricandservice.com';
@@ -33,7 +34,7 @@ function updateLinkTag(rel: string, href: string) {
   tag.setAttribute('href', href);
 }
 
-export default function SEO({ title, description, canonicalPath, ogImage, structuredData }: SEOProps) {
+export default function SEO({ title, description, canonicalPath, ogImage, structuredData, noindex = false }: SEOProps) {
   const location = useLocation();
   const canonical = `${BASE_URL}${canonicalPath || location.pathname}`;
   const shareImage = ogImage || DEFAULT_IMAGE;
@@ -41,6 +42,7 @@ export default function SEO({ title, description, canonicalPath, ogImage, struct
   useEffect(() => {
     document.title = title;
     updateMetaTag('description', description);
+    updateMetaTag('robots', noindex ? 'noindex, nofollow' : 'index, follow');
     updateLinkTag('canonical', canonical);
 
     // OpenGraph

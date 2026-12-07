@@ -12,6 +12,7 @@ export default function NotFoundPage() {
         title="Page Not Found | Sparks Electric and Service"
         description="The page you are looking for could not be found. Browse our electrical services or call us directly."
         canonicalPath="/404"
+        noindex
       />
 
       <section className="bg-navy-500 py-20 lg:py-32">
